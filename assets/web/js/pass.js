@@ -1548,24 +1548,6 @@ const Pass = {
         : show(kind);
     };
   }
-  const home = UI.home.bind(UI);
-  UI.home = function (...a) {
-    const r = home(...a);
-    try {
-      const st = document.querySelector(".v9-strip"),
-        w = (st && st.closest("section")) || document.querySelector(".v9-week");
-      w && !document.querySelector(".rv-home") && w.insertAdjacentHTML("afterend", Pass.homeCard());
-    } catch {}
-    return (
-      Pass._introT ||
-        (Pass._introT = setTimeout(() => {
-          try {
-            App.tab === "home" && Store.data.profile.onboarded && Pass.intro();
-          } catch {}
-        }, 2500)),
-      r
-    );
-  };
   const sum = UI.summary.bind(UI);
   UI.summary = function (act, res, isNew, ...rest) {
     const r = sum(act, res, isNew, ...rest);

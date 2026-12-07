@@ -243,20 +243,6 @@ const Ads = {
     };
   })(),
   (() => {
-    const orig = UI.home;
-    UI.home = function () {
-      const r = orig.apply(this, arguments);
-      try {
-        const h = Ads.homeCards(),
-          el = $("#hTorch");
-        h && el && el.insertAdjacentHTML("beforebegin", `<div class="ad8-wrap">${h}</div>`);
-      } catch (e) {
-        console.warn(e);
-      }
-      return r;
-    };
-  })(),
-  (() => {
     const orig = UI.summary;
     UI.summary = function (act, res, fresh) {
       const r = orig.apply(this, arguments);

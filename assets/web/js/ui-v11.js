@@ -296,7 +296,7 @@ try {
     }),
     (UI.remote = async function (id, toComments) {
       this
-        .render(`<header class="top sub ra3-top"><div class="top-l"><button class="back" data-act="raBack" aria-label="Voltar">${I("chevronLeft")}</button><b class="ttl">Treino</b></div><div class="top-r" id="ra3R"></div></header>
+        .render(`<header class="ab sub ra3-top"><div class="ab-l"><button class="ab-back back" data-act="raBack" aria-label="Voltar">${I("chevronLeft")}</button><b class="ab-t">Treino</b></div><div class="ab-r" id="ra3R"></div></header>
       <main class="screen ra3" id="raBody"><div class="ra3-sk"><i></i><b></b><b></b></div></main>`);
       let a = null;
       try {
@@ -393,79 +393,6 @@ try {
         const t = $("#raText");
         t && t.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-    }),
-    (UI.pfHero = function (acts, lv, L0, handle, city, medals, zones) {
-      const P = Store.data.profile,
-        km = Game.km(acts),
-        streak = Game.streakDays(),
-        r = 54,
-        C = 2 * Math.PI * r,
-        pct = Math.max(0.02, Math.min(1, lv.pct / 100)),
-        ring = `<svg class="pf3-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" class="bg"/><circle cx="60" cy="60" r="${r}" class="fg" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}"/></svg>`,
-        now = new Date(),
-        m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime(),
-        month = acts.filter((a) => a.start >= m0),
-        last = [...acts].sort((a, b) => b.start - a.start).find((a) => a.points && a.points.length > 4),
-        best5 = Object.values(Store.data.records || {}).find((x) => /5\s?k|5 km/i.test(x.label || "")),
-        longest = acts.reduce((m, a) => (a.distance > (m ? m.distance : 0) ? a : m), null),
-        hl = [
-          ["flame", streak, streak === 1 ? "dia seguido" : "dias seguidos", "Sequ\xEAncia", "go", "progress"],
-          [
-            "calendar",
-            Fmt.num(Game.km(month), 1),
-            `km em ${now.toLocaleDateString("pt-BR", { month: "long" })}`,
-            "Este m\xEAs",
-            "profTab",
-            "stats",
-          ],
-          [
-            "flag",
-            zones.length ? Zones.areaTxt(Zones.totalArea()) : "0",
-            zones.length ? `${zones.length} \xE1rea${zones.length > 1 ? "s" : ""}` : "feche um circuito",
-            "Territ\xF3rio",
-            "go",
-            "mapa",
-          ],
-          best5
-            ? ["trophy", Fmt.time(best5.value), "melhor 5K", "Recorde", "profTab", "achievements"]
-            : longest
-              ? [
-                  "trophy",
-                  Fmt.km(longest.distance),
-                  "km no maior treino",
-                  "Recorde",
-                  "profTab",
-                  "achievements",
-                ]
-              : null,
-          ["medal", medals, `de ${CONFIG.medals.length} medalhas`, "Conquistas", "profTab", "achievements"],
-        ].filter(Boolean),
-        color = last ? SP(last.sport).color : "var(--brand)",
-        capTxt = last
-          ? `<span class="cv11-cap">${I(SP(last.sport).icon, "xs")} ${esc(UI.actTitle(last))} \xB7 ${Fmt.km(last.distance)} km</span>`
-          : "";
-      return `<section class="pf3 me">
-      <div class="pf3-cv">${V112.cover(last ? last.points : [], color, seedOf(P.name), capTxt)}
-        <div class="pf3-top"><button class="pf3-ib" data-act="shareProfile" aria-label="Compartilhar perfil">${I("share")}</button><button class="pf3-ib" data-act="go" data-v="settings" aria-label="Configura\xE7\xF5es">${I("settings")}</button></div></div>
-      <div class="pf3-row">
-        <button class="pf3-ava" data-act="myPhoto" aria-label="Foto de perfil">${ring}${this.avatar("xl")}<span class="pf3-lv num">${lv.l}</span></button><input type="file" id="photoIn" accept="image/*" hidden>
-        <div class="pf3-btns"><button class="btn primary sm" data-act="editProfile">${I("edit", "xs")} Editar</button><button class="pf3-ib2" data-act="go" data-v="atleta" aria-label="Seu atleta">${I("user")}</button></div>
-      </div>
-      <div class="pf3-id">
-        <h1>${esc(P.name || "Atleta")}${UI.vb(Cloud.user && Cloud.user.id, Cloud.me && Cloud.me.username)}</h1>
-        <p class="pf3-meta">${[handle, city ? `${I("mapPin", "xs")} ${esc(city)}` : ""].filter(Boolean).join("<i>\xB7</i>")}</p>
-        ${Pref("bio") ? `<p class="pf3-bio">${esc(Pref("bio"))}</p>` : `<button class="pf3-addbio" data-act="editProfile">${I("plus", "xs")} Adicionar bio</button>`}
-        <div class="pf3-tags"><span style="--c:${L0.color}">${I("crown", "xs")} Liga ${L0.name}</span><span>${I("zap", "xs")} ${Game.title(lv.l)}</span>${Pro.on() ? '<span class="pro-badge">PRO</span>' : ""}</div>
-        <div class="pf3-stats">
-          <button data-act="profTab" data-v="activities"><b class="num">${acts.length}</b><small>treinos</small></button>
-          <button data-act="profTab" data-v="stats"><b class="num">${Fmt.num(km, km < 100 ? 1 : 0)}</b><small>km</small></button>
-          ${Cloud.loggedIn() ? '<button data-act="followList" data-v="followers"><b class="num" id="pfFollowers">\u2013</b><small>seguidores</small></button><button data-act="followList" data-v="following"><b class="num" id="pfFollowing">\u2013</b><small>seguindo</small></button>' : `<div><b class="num">${zones.length}</b><small>\xE1reas</small></div><div><b class="num">${medals}</b><small>medalhas</small></div>`}
-        </div>
-        <div class="pf3-xp"><div><b>N\xEDvel ${lv.l}</b><small class="num">${lv.txt}</small></div><i><i style="width:${lv.pct}%"></i></i></div>
-        ${UI.quickProgress ? UI.quickProgress() : ""}
-      </div>
-    </section>
-    <div class="pf3-hl">${hl.map(([ic, big, sub, lab, act, v]) => `<button data-act="${act}" data-v="${v}"><small>${I(ic, "xs")} ${lab}</small><b class="num">${big}</b><span>${sub}</span></button>`).join("")}</div>`;
     }),
     (UI.user = async function (id) {
       ((this._uid = id),

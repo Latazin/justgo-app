@@ -440,47 +440,6 @@ code {
 .icon-btn:active {
   background: var(--surface-2);
 }
-#nav {
-  z-index: 1000;
-  align-items: stretch;
-  display: flex;
-  position: fixed;
-}
-#nav button {
-  color: var(--text-3);
-  text-align: center;
-  flex-direction: column;
-  flex: 1;
-  justify-content: center;
-  align-items: center;
-  font-weight: 600;
-  transition: color 0.15s;
-  display: flex;
-  position: relative;
-}
-#nav button .ic {
-  stroke-width: 1.8px;
-  width: 24px;
-  height: 24px;
-}
-#nav button.on {
-  color: var(--text);
-}
-#nav button.on .ic {
-  color: var(--brand);
-  stroke-width: 2.2px;
-}
-#nav .nav-rec.on {
-  color: var(--text);
-}
-@media (min-width: 760px) {
-  #nav {
-    justify-content: center;
-  }
-  #nav button {
-    flex: 0 0 104px;
-  }
-}
 .screen {
   padding: 4px 16px calc(var(--nav-h) + 36px + env(safe-area-inset-bottom));
   max-width: 640px;
@@ -9669,29 +9628,6 @@ body {
 .chip-btn {
   border-radius: 99px;
 }
-#nav button {
-  gap: 2px;
-  font-size: 10.5px;
-}
-#nav button:not(.nav-rec).on:before {
-  content: "";
-  background: var(--brand-soft);
-  z-index: -1;
-  border-radius: 99px;
-  width: 44px;
-  height: 30px;
-  margin-left: -22px;
-  animation: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) navpill;
-  position: absolute;
-  top: 7px;
-  left: 50%;
-}
-#nav button {
-  z-index: 0;
-}
-#nav button .ic {
-  margin-top: 2px;
-}
 @keyframes navpill {
   0% {
     opacity: 0;
@@ -11192,7 +11128,6 @@ body,
 }
 #app > :not(.gate),
 #app > :not(.gate) *,
-#nav,
 .top,
 .top.sub,
 #modal,
@@ -11204,15 +11139,6 @@ body,
 }
 :root {
   --shadow-md: 0 6px 16px -10px #10182838, 0 1px 3px #1018280f;
-}
-#nav {
-  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-  padding: 0 max(6px, calc((100vw - 640px) / 2)) env(safe-area-inset-bottom);
-  border: 0;
-  border-radius: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
 }
 .screen {
   padding-bottom: calc(var(--nav-h) + 34px + env(safe-area-inset-bottom));
@@ -13657,108 +13583,6 @@ em.you {
   font-size: 15px;
   line-height: 1.5;
 }
-#nav .nv {
-  color: var(--text-3);
-  flex-direction: column;
-  flex: 1;
-  justify-content: center;
-  align-items: center;
-  gap: 3px;
-  display: flex;
-  position: relative;
-}
-#nav .nv:before {
-  display: none !important;
-}
-#nav .nv-ic {
-  border-radius: 99px;
-  place-items: center;
-  width: 52px;
-  height: 30px;
-  transition: background 0.2s;
-  display: grid;
-  position: relative;
-}
-#nav .nv-ic svg {
-  grid-area: 1/1;
-  width: 24px;
-  height: 24px;
-  transition:
-    opacity 0.15s,
-    transform 0.2s;
-}
-#nav .nv-ic .o {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#nav .nv-ic .f {
-  fill: currentColor;
-  opacity: 0;
-  transform: scale(0.8);
-}
-#nav .nv-t {
-  letter-spacing: 0.01em;
-  font-size: 11px;
-  font-weight: 650;
-}
-#nav .nv.on {
-  color: var(--brand-ink);
-}
-#nav .nv.on .nv-ic {
-  background: var(--brand-soft);
-}
-#nav .nv.on .nv-ic .o {
-  opacity: 0;
-}
-#nav .nv.on .nv-ic .f {
-  opacity: 1;
-  color: var(--brand);
-  transform: none;
-}
-#nav .nv.on .nv-t {
-  font-weight: 800;
-}
-#nav .nav-rec {
-  color: var(--text-3);
-  flex-direction: column;
-  flex: 1;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 3px;
-  display: flex;
-  position: relative;
-}
-#nav .rec-fab {
-  color: #fff;
-  place-items: center;
-  transition: transform 0.15s;
-  display: grid;
-  position: absolute;
-  left: 50%;
-}
-#nav .rec-fab:after {
-  content: "";
-  border: 1.5px solid #ffffff47;
-  border-radius: 50%;
-  position: absolute;
-  inset: 6px;
-}
-#nav .rec-fab svg {
-  fill: #fff;
-  margin-left: 3px;
-}
-#nav .nav-rec:active .rec-fab {
-  transform: scale(0.93);
-}
-#nav .nav-rec .nv-t {
-  font-weight: 750;
-}
-#nav {
-  overflow: visible;
-}
 .p8 b small,
 .tc8-hero h1 small,
 .cn8-goal > b small,
@@ -13783,13 +13607,6 @@ em.you {
   white-space: nowrap;
   padding: 0 12px;
   font-size: 12.5px;
-}
-#nav .rec-fab svg {
-  width: 24px;
-  height: 24px;
-}
-#nav .nav-rec {
-  padding-bottom: 6px;
 }
 .ad8-wrap {
   gap: 10px;
@@ -14821,34 +14638,6 @@ h1,
 [data-theme="dark"] .p8 {
   border-color: #0000;
 }
-#nav {
-  background: var(--surface) !important;
-  border-top: 1px solid var(--line) !important;
-  box-shadow: none !important;
-}
-#nav button:not(.nav-rec).on:before {
-  display: none !important;
-}
-#nav .rec-fab {
-  background: var(--brand) !important;
-  box-shadow: 0 0 0 4px var(--surface) !important;
-}
-#nav .rec-fab:after {
-  display: none;
-}
-#nav .rec-fab svg {
-  filter: none;
-}
-#nav .nav-rec.on .rec-fab {
-  box-shadow: 0 0 0 4px var(--surface) !important;
-}
-#nav .nav-rec .nv-t {
-  color: var(--text-2);
-}
-#nav .nv-ic {
-  box-shadow: none !important;
-  background: 0 0 !important;
-}
 .pg-hero {
   border: 1px solid var(--line);
   background: var(--surface) !important;
@@ -15467,30 +15256,6 @@ strong {
 .row-t b {
   font-size: 16px;
   font-weight: 600;
-}
-#nav .nv-t,
-#nav small {
-  letter-spacing: 0;
-  font-size: 11.5px;
-  font-weight: 600;
-}
-#nav button:not(.nav-rec) {
-  color: var(--text-3);
-}
-#nav button:not(.nav-rec).on {
-  color: var(--text) !important;
-}
-#nav button:not(.nav-rec).on .nv-t,
-#nav button:not(.nav-rec).on small {
-  font-weight: 700;
-  color: var(--text) !important;
-}
-#nav .rec-fab {
-  border-radius: 50%;
-  width: 52px;
-  height: 52px;
-  margin-left: -26px;
-  top: -12px;
 }
 .post,
 .sp-post {
@@ -19245,7 +19010,6 @@ html.lite .p8,
 html.lite .card,
 html.lite .up3-t,
 html.lite .ms11,
-html.lite #nav,
 html.lite .top,
 html.lite .btn,
 html.lite .modal-box,
@@ -23591,261 +23355,4 @@ button.ms12-ch {
 .locked .blur {
   filter: none !important;
   opacity: 0.18 !important;
-}
-
-/* ==========================================================================
-   JustGo Design System 3.0
-   Camada final e canônica. Regras visuais novas entram aqui, não em blocos
-   versionados acima. Princípios:
-   - uma cor de destaque (azul), sem degradês decorativos, brilhos ou vidro
-   - rótulos em texto normal (sem CAIXA ALTA espaçada)
-   - números em Barlow Condensed reta; textos em Barlow
-   - cantos discretos: 8 / 10 / 12 px; pílula só em chips e avatares
-   - hierarquia por tamanho, peso e espaço, não por enfeites
-   ========================================================================== */
-:root {
-  --brand: #1856f0;
-  --brand-2: #3b74f5;
-  --brand-ink: #1449d6;
-  --brand-soft: #e9effe;
-  --grad: var(--brand);
-  --r-xl: 14px;
-  --r-lg: 12px;
-  --r: 10px;
-  --r-sm: 8px;
-  --shadow: none;
-  --shadow-md: 0 1px 2px #0f172a0f, 0 8px 24px -12px #0f172a26;
-  --shadow-lg: 0 16px 40px -16px #0f172a40;
-}
-:root:not([data-theme]),
-:root[data-theme="light"] {
-  --bg: #f2f3f5;
-  --surface: #fff;
-  --surface-2: #f4f5f7;
-  --surface-3: #e7e9ec;
-  --line: #e5e7ea;
-  --line-2: #d6d9de;
-  --text: #121417;
-  --text-2: #565c66;
-  --text-3: #868c96;
-}
-[data-theme="dark"],
-[data-theme="midnight"],
-[data-theme="graphite"] {
-  --brand: #4c82ff;
-  --brand-2: #6e9bff;
-  --brand-ink: #7aa3ff;
-  --brand-soft: #4c82ff1f;
-  --grad: var(--brand);
-}
-
-/* Tipografia: sem itálico fora do logotipo */
-.display,
-.num,
-.v9-big b,
-.dc-vs,
-.md8-notes p {
-  font-style: normal !important;
-}
-h1,
-h2,
-h3 {
-  letter-spacing: -0.01em;
-}
-.eyebrow,
-.sec-h small,
-.fin-lbl {
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  color: var(--text-2) !important;
-}
-
-/* Destaques em texto: cor sólida, nada de marca-texto ou degradê */
-.wel h1 .hl,
-.su-goal b,
-.week-pro .week-n b {
-  background: none !important;
-  color: inherit !important;
-  -webkit-text-fill-color: currentColor !important;
-  padding: 0 !important;
-}
-
-/* Barras fixas e painéis: superfícies sólidas */
-.top,
-.top.sub,
-.top.scrolled {
-  background: var(--surface) !important;
-  border-bottom: 1px solid var(--line);
-  box-shadow: none !important;
-}
-#nav {
-  background: var(--surface) !important;
-}
-#nav .rec-fab {
-  box-shadow: 0 0 0 4px var(--surface) !important;
-}
-.subtabs,
-.soc-tabs,
-.auth .subtabs,
-.modal-box .subtabs {
-  background: var(--surface) !important;
-}
-.onb-kicker,
-.wel-feats span,
-.ax-back,
-.rv-prog {
-  background: #00000040 !important;
-}
-.pf2-ib,
-.pf3-ib {
-  background: #0f172a8c !important;
-}
-.countdown {
-  background: #0b0d10f2 !important;
-}
-.modal-bg {
-  background: #0b0d1099 !important;
-}
-.modal-box {
-  border-radius: 14px !important;
-  box-shadow: var(--shadow-lg) !important;
-  border: 1px solid var(--line);
-}
-
-/* Botões */
-.btn {
-  border-radius: var(--r) !important;
-  box-shadow: none !important;
-  letter-spacing: 0 !important;
-}
-.btn.primary {
-  background: var(--brand) !important;
-  color: #fff !important;
-}
-.btn.primary:active {
-  background: var(--brand-ink) !important;
-}
-
-/* Chips e selos: neutros, sem ícone decorativo */
-.pf3-tags > span:not(.pro-badge) {
-  background: var(--surface-2) !important;
-  border: 1px solid var(--line) !important;
-  color: var(--text-2) !important;
-  font-weight: 500 !important;
-  border-radius: 6px !important;
-}
-.pf3-tags > span:not(.pro-badge) .ic {
-  display: none !important;
-}
-.pg12-strip small .ic {
-  display: none !important;
-}
-
-/* Cartões */
-.card,
-.h2-tile,
-.hl-card,
-.start-card {
-  border-radius: var(--r-lg) !important;
-  box-shadow: none !important;
-}
-
-/* Grade de esportes: ícone monocromático, seleção pelo contorno */
-.sport-grid button span {
-  background: var(--surface-2) !important;
-  color: var(--text) !important;
-  border-radius: 8px !important;
-}
-.sport-grid button.on {
-  background: var(--surface) !important;
-  border-color: var(--brand) !important;
-  box-shadow: inset 0 0 0 1px var(--brand) !important;
-}
-.sport-grid button.on span {
-  background: var(--brand) !important;
-  color: #fff !important;
-}
-.ms-check {
-  background: var(--brand) !important;
-}
-
-/* Botão Iniciar: sem halo */
-.start,
-main.rec .rec-start button.start,
-button.start {
-  box-shadow: none !important;
-  background: var(--sport, var(--brand)) !important;
-}
-
-/* Capa do perfil: fundo neutro com o percurso em azul */
-.cv11 {
-  background: var(--surface-2) !important;
-  --c: var(--brand) !important;
-}
-.cv11-topo path {
-  stroke: var(--line-2) !important;
-  opacity: 0.7;
-}
-.cv11-rt .sh {
-  stroke: none !important;
-}
-.cv11-rt .ln {
-  stroke: var(--brand) !important;
-}
-.cv11-rt .st {
-  fill: #fff !important;
-  stroke: var(--brand) !important;
-}
-.cv11-rt .en {
-  fill: var(--brand) !important;
-}
-.cv11-cap {
-  color: var(--text-2) !important;
-  letter-spacing: 0 !important;
-}
-
-/* Entrada: azul sólido, sem textura, título sem palavra colorida */
-.g13-topo {
-  display: none !important;
-}
-.wel13-hero h1 em {
-  color: inherit !important;
-  font-style: normal !important;
-}
-.ax-kick {
-  display: none !important;
-}
-
-/* Recompensas do resumo: faixa neutra, números em azul */
-.rewards .rw-top {
-  background: var(--surface) !important;
-  color: var(--text) !important;
-  border-bottom: 1px solid var(--line);
-}
-.rewards .rw-top > div + div {
-  border-left: 1px solid var(--line) !important;
-}
-.rewards .rw-top b {
-  color: var(--brand-ink);
-  letter-spacing: -0.01em !important;
-}
-
-/* Chip ativo legível nos dois temas */
-main.rec .modes .mode.on,
-main.rec .modes .mode.on .ic {
-  color: var(--surface) !important;
-}
-
-/* Títulos de tela retos; contador de passos já está na barra de progresso */
-.rv-head h1 {
-  font-style: normal !important;
-  letter-spacing: -0.01em !important;
-}
-.su-kick {
-  display: none !important;
-}
-.onb-kicker {
-  display: none !important;
 }

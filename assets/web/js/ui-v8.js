@@ -932,17 +932,4 @@ const V8 = {
     } catch {
       return "";
     }
-  }),
-  (() => {
-    const home = UI.home;
-    UI.home = function () {
-      const r = home.apply(this, arguments);
-      try {
-        const t = $("#hTorch");
-        t &&
-          !$(".qp8.home") &&
-          t.insertAdjacentHTML("beforebegin", UI.quickProgress().replace('class="qp8"', 'class="qp8 home"'));
-      } catch {}
-      return r;
-    };
-  })());
+  }));

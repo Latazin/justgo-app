@@ -1,0 +1,778 @@
+/* ==========================================================================
+   JustGo 3.0 · Design System
+   Carregado depois de style.css. Fonte única de tokens, tipografia, shell e
+   componentes base. Telas novas usam só as classes daqui; telas antigas
+   herdam os tokens pelos nomes legados (--brand, --surface, ...).
+
+   Regras de estilo
+   - Uma cor de destaque (azul). Cores de esporte só identificam o esporte.
+   - Sem degradês decorativos, brilhos, vidro ou animações em loop.
+   - Rótulos em texto normal. Nada de CAIXA ALTA espaçada.
+   - Archivo em tudo; números em Archivo condensada (font-stretch 75%).
+   - Espaçamento em múltiplos de 4. Alvos de toque com no mínimo 44 px.
+   - Cantos: 8 (pequeno), 12 (padrão), 16 (cartões e folhas). Pílula só em chips.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(../fonts/archivo-wdth.woff2) format("woff2-variations"), url(../fonts/archivo-wdth.woff2) format("woff2");
+}
+
+/* ---------- Tokens ---------- */
+:root,
+:root[data-theme="light"] {
+  --blue-50: #eef3ff;
+  --blue-100: #dbe5ff;
+  --blue-500: #2e6bff;
+  --blue-600: #1f5bff;
+  --blue-700: #1747d1;
+
+  --c-bg: #f4f5f7;
+  --c-surface: #ffffff;
+  --c-surface-2: #eff1f4;
+  --c-surface-3: #e3e6ea;
+  --c-line: #e4e6ea;
+  --c-line-strong: #cfd3d9;
+  --c-text: #0e1116;
+  --c-text-2: #4f5661;
+  --c-text-3: #7d848e;
+  --c-accent: var(--blue-600);
+  --c-accent-press: var(--blue-700);
+  --c-accent-soft: var(--blue-50);
+  --c-on-accent: #ffffff;
+  --c-ok: #128a4c;
+  --c-warn: #b86e00;
+  --c-bad: #d42f24;
+
+  --f-sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-md: 15px;
+  --t-lg: 17px;
+  --t-xl: 20px;
+  --t-2xl: 26px;
+  --t-3xl: 32px;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+
+  --rad-s: 8px;
+  --rad-m: 12px;
+  --rad-l: 16px;
+
+  --ab-h: 56px;
+  --tb-h: 64px;
+  --shadow-sheet: 0 -1px 0 var(--c-line), 0 16px 48px -12px #0e111633;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* nomes legados, para as telas que ainda usam style.css */
+  --bg: var(--c-bg);
+  --surface: var(--c-surface);
+  --surface-2: var(--c-surface-2);
+  --surface-3: var(--c-surface-3);
+  --line: var(--c-line);
+  --line-2: var(--c-line-strong);
+  --text: var(--c-text);
+  --text-2: var(--c-text-2);
+  --text-3: var(--c-text-3);
+  --brand: var(--c-accent);
+  --brand-2: var(--blue-500);
+  --brand-ink: var(--c-accent-press);
+  --brand-soft: var(--c-accent-soft);
+  --on-brand: var(--c-on-accent);
+  --grad: var(--c-accent);
+  --ok: var(--c-ok);
+  --bad: var(--c-bad);
+  --warn: var(--c-warn);
+  --font: var(--f-sans);
+  --display: var(--f-sans);
+  --r-xl: var(--rad-l);
+  --r-lg: var(--rad-l);
+  --r: var(--rad-m);
+  --r-sm: var(--rad-s);
+  --nav-h: var(--tb-h);
+  --top-h: var(--ab-h);
+  --shadow: none;
+  --shadow-md: 0 1px 2px #0e11160f, 0 8px 24px -12px #0e111626;
+  --shadow-lg: 0 16px 40px -16px #0e111640;
+  color-scheme: light;
+}
+:root[data-theme="dark"],
+:root[data-theme="midnight"],
+:root[data-theme="graphite"] {
+  --c-bg: #0b0c0e;
+  --c-surface: #15171a;
+  --c-surface-2: #1d2024;
+  --c-surface-3: #2a2e34;
+  --c-line: #262a30;
+  --c-line-strong: #363b42;
+  --c-text: #f2f4f7;
+  --c-text-2: #a9afb8;
+  --c-text-3: #7b828c;
+  --c-accent: #4d84ff;
+  --c-accent-press: #6b99ff;
+  --c-accent-soft: #4d84ff24;
+  --c-ok: #34c77b;
+  --c-warn: #f0b13a;
+  --c-bad: #ff5a4f;
+  --shadow-sheet: 0 -1px 0 var(--c-line), 0 16px 48px -12px #000c;
+  color-scheme: dark;
+}
+:root[data-theme="midnight"] {
+  --c-bg: #070b16;
+  --c-surface: #0f1626;
+  --c-surface-2: #172036;
+  --c-line: #1f2a42;
+}
+:root[data-theme="graphite"] {
+  --c-bg: #18181b;
+  --c-surface: #222225;
+  --c-surface-2: #2b2b2f;
+  --c-line: #333338;
+}
+
+/* ---------- Base ---------- */
+html,
+body {
+  font-family: var(--f-sans) !important;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0 !important;
+  font-feature-settings: normal !important;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit !important;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--f-sans) !important;
+  letter-spacing: -0.015em;
+  font-style: normal;
+}
+.num,
+.display {
+  font-family: var(--f-sans) !important;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+}
+small {
+  color: var(--c-text-2);
+}
+.eyebrow {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: var(--t-sm) !important;
+  font-weight: 500 !important;
+  color: var(--c-text-2) !important;
+}
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.screen {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--s-2) var(--s-4) calc(var(--tb-h) + var(--s-8) + env(safe-area-inset-bottom)) !important;
+  animation: none !important;
+}
+
+/* ---------- Cabeçalho ---------- */
+.ab {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: calc(var(--ab-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--s-2) 0 var(--s-4);
+  background: var(--c-bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, background 0.2s;
+}
+.ab.scrolled,
+.ab.sub {
+  background: var(--c-surface);
+  border-bottom-color: var(--c-line);
+}
+.ab-l,
+.ab-r {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.ab-l {
+  flex: 1;
+}
+.ab.sub {
+  padding-left: var(--s-1);
+}
+.ab-t {
+  font-size: var(--t-lg);
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ab-back,
+.ab-ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rad-m);
+  color: var(--c-text);
+  position: relative;
+}
+.ab-back:active,
+.ab-ic:active,
+.ab-chip:active {
+  background: var(--c-surface-2);
+}
+.ab-back .ic,
+.ab-ic .ic {
+  width: 24px;
+  height: 24px;
+}
+.ab-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.ab-brand .logo-tile {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--rad-s);
+}
+.ab-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 var(--s-2);
+  border-radius: var(--rad-m);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--c-text);
+}
+.ab-chip .ic {
+  width: 20px;
+  height: 20px;
+}
+.ab-chip:first-child .ic {
+  color: #e8590c;
+}
+.ab-chip + .ab-chip .ic {
+  color: #c98a00;
+}
+.ab-ava {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.ab-ava .avatar.xs {
+  width: 32px;
+  height: 32px;
+}
+.ab-login {
+  height: 36px;
+  padding: 0 var(--s-4);
+  margin-left: var(--s-1);
+  border-radius: var(--rad-m);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-weight: 650;
+  font-size: var(--t-md);
+}
+.ab .bell-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--c-bad);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--c-bg);
+}
+.ab-title {
+  padding: var(--s-2) var(--s-4) var(--s-4);
+  max-width: 640px;
+  margin: 0 auto;
+}
+.ab-title h1 {
+  font-size: var(--t-3xl);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.ab-title p {
+  margin-top: var(--s-1);
+  color: var(--c-text-2);
+}
+
+/* ---------- Barra de abas ---------- */
+#nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  height: auto !important;
+  padding: 0 0 env(safe-area-inset-bottom) !important;
+  background: var(--c-surface) !important;
+  border-top: 1px solid var(--c-line) !important;
+  box-shadow: none !important;
+  display: block;
+}
+.tb {
+  display: flex;
+  align-items: stretch;
+  height: var(--tb-h);
+  max-width: 640px;
+  margin: 0 auto;
+}
+.tb-i {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  color: var(--c-text-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+}
+.tb-i svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.tb-i svg.f {
+  display: none;
+  fill: currentColor;
+  stroke: none;
+}
+.tb-i.on {
+  color: var(--c-text);
+}
+.tb-i.on svg.o {
+  display: none;
+}
+.tb-i.on svg.f {
+  display: block;
+}
+.tb-go {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.tb-go span {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 44px;
+  border-radius: var(--rad-m);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-size: 17px;
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: 0.02em;
+  transition: background 0.15s;
+}
+.tb-go:active span {
+  background: var(--c-accent-press);
+}
+.tb-go.on span {
+  background: var(--c-text);
+}
+#toast {
+  bottom: calc(var(--tb-h) + var(--s-4) + env(safe-area-inset-bottom)) !important;
+  background: var(--c-text) !important;
+  color: var(--c-bg) !important;
+  border-radius: var(--rad-m) !important;
+  font-weight: 550 !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ---------- Seções e listas (componentes novos) ---------- */
+.x-sec {
+  margin: 0 0 var(--s-6);
+}
+.x-sec-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin: 0 var(--s-1) var(--s-2);
+}
+.x-sec-h h2 {
+  font-size: var(--t-xl);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.x-sec-h a,
+.x-sec-h button {
+  color: var(--c-accent);
+  font-size: var(--t-md);
+  font-weight: 600;
+  padding: var(--s-2) 0;
+  white-space: nowrap;
+}
+.x-sec-h .x-meta {
+  color: var(--c-text-2);
+  font-size: var(--t-md);
+}
+.x-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--rad-l);
+  overflow: hidden;
+}
+.x-card.pad {
+  padding: var(--s-4);
+}
+.x-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--s-3) var(--s-4);
+  text-align: left;
+}
+.x-row + .x-row {
+  border-top: 1px solid var(--c-line);
+}
+.x-row:active {
+  background: var(--c-surface-2);
+}
+.x-row .ic {
+  width: 22px;
+  height: 22px;
+  color: var(--c-text-2);
+  flex: none;
+}
+.x-row b {
+  font-weight: 600;
+  display: block;
+}
+.x-row small {
+  display: block;
+  color: var(--c-text-2);
+  font-size: var(--t-sm);
+}
+.x-row .x-end {
+  margin-left: auto;
+  color: var(--c-text-2);
+  font-size: var(--t-md);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.x-row .x-end .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--c-text-3);
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  min-height: 48px;
+  border-radius: var(--rad-m) !important;
+  box-shadow: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 650 !important;
+  font-size: var(--t-md);
+  text-transform: none !important;
+}
+.btn.sm {
+  min-height: 36px;
+}
+.btn.primary {
+  background: var(--c-accent) !important;
+  color: var(--c-on-accent) !important;
+  border-color: var(--c-accent) !important;
+}
+.btn.primary:active {
+  background: var(--c-accent-press) !important;
+}
+.btn.ghost,
+.btn:not(.primary):not(.danger):not(.text) {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-strong);
+  color: var(--c-text);
+}
+
+/* ---------- Chips, abas e controles ---------- */
+.chip-btn {
+  border-radius: 999px !important;
+  border: 1px solid var(--c-line-strong) !important;
+  background: var(--c-surface) !important;
+  color: var(--c-text) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  min-height: 36px;
+}
+.chip-btn.on,
+.chip-btn.active {
+  background: var(--c-text) !important;
+  color: var(--c-bg) !important;
+  border-color: var(--c-text) !important;
+}
+.subtabs,
+.soc-tabs {
+  background: transparent !important;
+  border-bottom: 1px solid var(--c-line) !important;
+  box-shadow: none !important;
+}
+.subtabs button,
+.soc-tabs button {
+  color: var(--c-text-2) !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 44px;
+}
+.subtabs button.on,
+.soc-tabs button.on {
+  color: var(--c-text) !important;
+  box-shadow: inset 0 -2px 0 var(--c-text) !important;
+}
+
+/* ---------- Cartões e listas legadas ---------- */
+.card,
+.list:not(.flat),
+.h2-tile,
+.hl-card,
+.start-card {
+  border-radius: var(--rad-l) !important;
+  box-shadow: none !important;
+  border-color: var(--c-line) !important;
+}
+.row {
+  min-height: 56px;
+}
+
+/* ---------- Campos ---------- */
+.field input,
+.field textarea,
+.field select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+textarea {
+  border-radius: var(--rad-m) !important;
+  border: 1px solid var(--c-line-strong) !important;
+  background: var(--c-surface) !important;
+  color: var(--c-text) !important;
+  font-size: 16px !important;
+  box-shadow: none !important;
+}
+.field input:focus,
+textarea:focus,
+input:focus {
+  border-color: var(--c-accent) !important;
+  box-shadow: 0 0 0 3px var(--c-accent-soft) !important;
+}
+.field > span {
+  font-weight: 600;
+  font-size: var(--t-sm);
+  color: var(--c-text-2);
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- Folhas e diálogos ---------- */
+.modal-bg {
+  background: #0b0d1099 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.modal-box {
+  border-radius: var(--rad-l) var(--rad-l) 0 0 !important;
+  border: 0 !important;
+  box-shadow: var(--shadow-sheet) !important;
+  background: var(--c-surface) !important;
+  animation: x-sheet 0.24s var(--ease) both !important;
+}
+@media (min-width: 600px) {
+  .modal-box {
+    border-radius: var(--rad-l) !important;
+  }
+}
+.modal-box h3 {
+  font-size: var(--t-xl) !important;
+  font-weight: 700 !important;
+}
+@keyframes x-sheet {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Ajustes de telas legadas ---------- */
+/* Destaques em texto: cor sólida, nada de marca-texto ou degradê */
+.wel h1 .hl,
+.su-goal b,
+.week-pro .week-n b {
+  background: none !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  padding: 0 !important;
+}
+
+/* Grade de esportes: ícone monocromático, seleção pelo contorno */
+.sport-grid button span {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-radius: 8px !important;
+}
+.sport-grid button.on {
+  background: var(--surface) !important;
+  border-color: var(--brand) !important;
+  box-shadow: inset 0 0 0 1px var(--brand) !important;
+}
+.sport-grid button.on span {
+  background: var(--brand) !important;
+  color: #fff !important;
+}
+.ms-check {
+  background: var(--brand) !important;
+}
+
+/* Botão Iniciar: sem halo */
+.start,
+main.rec .rec-start button.start,
+button.start {
+  box-shadow: none !important;
+  background: var(--sport, var(--brand)) !important;
+}
+
+/* Capa do perfil: fundo neutro com o percurso em azul */
+.cv11 {
+  background: var(--surface-2) !important;
+  --c: var(--brand) !important;
+}
+.cv11-topo path {
+  stroke: var(--line-2) !important;
+  opacity: 0.7;
+}
+.cv11-rt .sh {
+  stroke: none !important;
+}
+.cv11-rt .ln {
+  stroke: var(--brand) !important;
+}
+.cv11-rt .st {
+  fill: #fff !important;
+  stroke: var(--brand) !important;
+}
+.cv11-rt .en {
+  fill: var(--brand) !important;
+}
+.cv11-cap {
+  color: var(--text-2) !important;
+  letter-spacing: 0 !important;
+}
+
+/* Entrada: azul sólido, sem textura, título sem palavra colorida */
+.g13-topo {
+  display: none !important;
+}
+.wel13-hero h1 em {
+  color: inherit !important;
+  font-style: normal !important;
+}
+.ax-kick {
+  display: none !important;
+}
+
+/* Recompensas do resumo: faixa neutra, números em azul */
+.rewards .rw-top {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--line);
+}
+.rewards .rw-top > div + div {
+  border-left: 1px solid var(--line) !important;
+}
+.rewards .rw-top b {
+  color: var(--brand-ink);
+  letter-spacing: -0.01em !important;
+}
+
+/* Chip ativo legível nos dois temas */
+main.rec .modes .mode.on,
+main.rec .modes .mode.on .ic {
+  color: var(--surface) !important;
+}
+
+/* Títulos de tela retos; contador de passos já está na barra de progresso */
+.rv-head h1 {
+  font-style: normal !important;
+  letter-spacing: -0.01em !important;
+}
+.su-kick {
+  display: none !important;
+}
+.onb-kicker {
+  display: none !important;
+}
+
+.onb-kicker {
+  display: none !important;
+}

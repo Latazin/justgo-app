@@ -85,7 +85,7 @@ const App = {
           requestAnimationFrame(() => {
             scT = !1;
             const s = window.scrollY > 36,
-              t = document.querySelector(".top");
+              t = document.querySelector(".ab");
             t && t.classList.contains("scrolled") !== s && t.classList.toggle("scrolled", s);
           }));
       },

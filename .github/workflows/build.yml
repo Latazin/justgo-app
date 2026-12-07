@@ -67,7 +67,7 @@ jobs:
         run: |
           exec > >(tee -a build.log) 2>&1
           set -x
-          VER=$(grep -oP "version:\s*'\K[0-9.]+" assets/web/js/config.js | head -1)
+          VER=$(grep -oP "version:\s*[\x27\"]\K[0-9.]+" assets/web/js/config.js | head -1)
           CODE=$((1000 + GITHUB_RUN_NUMBER))
           # APK de instalação direta: mesma assinatura de sempre (atualiza por cima)
           flutter build apk --release --build-name="$VER" --build-number="$CODE"

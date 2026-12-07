@@ -77,7 +77,7 @@ const Native = {
       if (App.tab === "retro") return (App.actions.retroClose(), "handled");
       if (App.tab && App.tab !== "home") {
         const back = document.querySelector(
-            ".top .back, .top [data-act=back], header .back, [data-act=back]",
+            ".ab .back, .ab [data-act=back], header .back, [data-act=back]",
           ),
           t0 = App.tab;
         return (back && back.click(), (!back || App.tab === t0) && App.go("home"), "handled");

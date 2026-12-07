@@ -440,24 +440,6 @@ const SPORT_IC = new Proxy({}, { get: (_, k) => (CONFIG.sports[k] ? CONFIG.sport
     bar(pct, cls = "") {
       return `<div class="bar ${cls}"><span style="width:${Math.min(100, Math.max(0, pct)).toFixed(1)}%"></span></div>`;
     },
-    header(title, extra = "", opts = {}) {
-      const D = Store.data,
-        s = Game.streakDays(),
-        login = Cloud.configured() && Cloud.ready && !Cloud.loggedIn(),
-        left = opts.brand ? this.brand() : `<b class="ttl top-title">${title}</b>`,
-        chips = `<span class="stat-chip" title="Ofensiva${Game.shieldUsedThisWeek ? " (escudo usado esta semana)" : ""}">${I(Game.shieldUsedThisWeek ? "shield" : "flame")}<b class="num">${s}</b></span><span class="stat-chip" title="Moedas">${I("coin")}<b class="num">${D.coins}</b></span>`,
-        bell = Cloud.loggedIn()
-          ? `<button class="icon-btn bell" data-act="go" data-v="notifs" aria-label="Notifica\xE7\xF5es">${I("bell")}<i class="bell-dot" id="bellBadge" ${Cloud.unread ? "" : "hidden"}>${Cloud.unread > 9 ? "9+" : Cloud.unread || ""}</i></button>`
-          : "",
-        right = login
-          ? `<button class="login-chip" data-act="go" data-v="account">${I("user")}Entrar</button>`
-          : `${bell}<button class="avatar-btn" data-act="go" data-v="profile" aria-label="Perfil">${this.avatar("xs")}</button>`;
-      return (
-        Cloud.loggedIn() && setTimeout(() => Cloud.refreshNotifs(), 0),
-        `<header class="top ${opts.brand ? "is-brand" : ""}"><div class="top-l">${left}</div><div class="top-r">${extra}${chips}${right}</div></header>
-      ${!opts.brand && title ? `<div class="page-head"><h1>${title}</h1>${opts.sub ? `<p>${opts.sub}</p>` : ""}</div>` : ""}`
-      );
-    },
     loginCard() {
       if (!Cloud.configured() || !Cloud.ready || Cloud.loggedIn()) return "";
       const hid = Store.data.profile.loginHiddenAt;
@@ -466,12 +448,6 @@ const SPORT_IC = new Proxy({}, { get: (_, k) => (CONFIG.sports[k] ? CONFIG.sport
         : `<section class="promo"><button class="promo-x" data-act="hideLogin" aria-label="Fechar">${I("x")}</button>
       <div class="promo-ic">${I("users")}</div><div class="grow"><b>Crie sua conta gr\xE1tis</b><p>Salve seus treinos na nuvem, siga amigos, entre em clubes e dispute os rankings da sua cidade.</p>
       <div class="promo-act"><button class="btn primary sm" data-act="go" data-v="account">Entrar ou criar conta</button></div></div></section>`;
-    },
-    back(to, title, right = "") {
-      return `<header class="top sub"><div class="top-l"><button class="back" data-act="go" data-v="${to}" aria-label="Voltar">${I("chevronLeft")}</button><b class="ttl">${title}</b></div><div class="top-r">${right}</div></header>`;
-    },
-    brand() {
-      return `<span class="brand">${MARK("sm")}<span>Just<b>Go</b></span></span>`;
     },
     avatar(size = "") {
       const P = Store.data.profile,
@@ -760,165 +736,6 @@ const SPORT_IC = new Proxy({}, { get: (_, k) => (CONFIG.sports[k] ? CONFIG.sport
           return `<div class="mode-info">${I("clipboard")}<b>${esc(t.session.type)} \xB7 ${Fmt.num(t.session.km)} km</b><small>${esc(t.def.name)} \xB7 semana ${t.w + 1}</small></div>`;
       }
       return "";
-    },
-    home() {
-      this.setSportColor(App.sport);
-      const D = Store.data,
-        now = Date.now(),
-        lv = this.levelLine(),
-        ws = Game.weekStart(now),
-        week = Game.scope("week", now),
-        days = Array.from({ length: 7 }, (_, i) => {
-          const d = new Date(ws);
-          d.setDate(d.getDate() + i);
-          const k = Game.dayKey(d);
-          return week.filter((a) => Game.dayKey(a.start) === k).reduce((x, a) => x + a.distance, 0) / 1e3;
-        }),
-        maxD = Math.max(...days, 1),
-        todayI = (new Date().getDay() + 6) % 7,
-        wkKm = Game.km(week),
-        wkTime = week.reduce((x, a) => x + a.duration, 0),
-        goal = D.profile.goalWeek,
-        gp = Math.min(100, (wkKm / goal) * 100),
-        L0 = Game.league(Game.monthXp()),
-        streak = Game.streakDays(),
-        next = Game.nextUnlocks(1)[0],
-        plan = Plans.today(),
-        recent = [...D.activities].sort((a, b) => b.start - a.start).slice(0, 2),
-        daily = Game.dailyMissions(now),
-        dDone = daily.filter((m) => D.missionsDone[Game.mKey("d", m, now)]).length,
-        lastAct = recent[0],
-        zones = Zones.mine(),
-        used = {};
-      D.activities.forEach((x) => (used[x.sport] = (used[x.sport] || 0) + 1));
-      const quick = [
-          ...new Set([
-            ...(D.profile.sports || []),
-            ...Object.keys(used).sort((x, y) => used[y] - used[x]),
-            "run",
-            "ride",
-            "walk",
-            "skate",
-            "swim",
-            "hike",
-          ]),
-        ]
-          .filter((k) => CONFIG.sports[k])
-          .slice(0, 5),
-        wkCal = week.reduce((x, a) => x + Game.calories(a), 0),
-        first = esc(D.profile.name.split(" ")[0]),
-        R = 34,
-        C = 2 * Math.PI * R,
-        ring = `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" class="bg"/><circle cx="40" cy="40" r="${R}" class="fg" stroke-dasharray="${((C * gp) / 100).toFixed(1)} ${C.toFixed(1)}"/></svg>`,
-        tips = [
-          [
-            "cloudRain",
-            "Hidrata\xE7\xE3o",
-            "Beba \xE1gua ao longo do dia, n\xE3o s\xF3 no treino. Em dia quente, leve uma garrafinha.",
-          ],
-          [
-            "heart",
-            "Ritmo leve",
-            "A maior parte dos treinos deve ser num ritmo em que voc\xEA consegue conversar.",
-          ],
-          [
-            "moon",
-            "Descanso",
-            "Dormir bem faz parte do treino: \xE9 no descanso que o corpo fica mais forte.",
-          ],
-          ["zap", "Aquecimento", "5 a 10 minutos de trote ou pedal leve antes de acelerar evitam les\xE3o."],
-          [
-            "trending",
-            "Evolu\xE7\xE3o",
-            "Aumente no m\xE1ximo 10% do volume por semana para evoluir sem se machucar.",
-          ],
-          [
-            "flag",
-            "Territ\xF3rio",
-            "Feche voltas no seu bairro para conquistar \xE1reas e defender do pessoal.",
-          ],
-          ["users", "Treine junto", "Chame um amigo: quem treina acompanhado falta menos."],
-        ],
-        tip = tips[Math.floor(now / 864e5) % tips.length];
-      (this.render(`${this.header("", "", { brand: !0 })}
-    <main class="screen home home2">
-      <section class="hello hello2"><button class="hello-av" data-act="go" data-v="profile" style="--lp:${lv.pct}" aria-label="Meu perfil">${this.avatar()}<i class="num">${lv.l}</i></button><div class="grow"><span class="eyebrow">${this.today()}</span><h1>${this.greeting()}, ${esc(D.profile.name.split(" ")[0])}</h1></div><div id="hWx" class="wx-chip" hidden></div></section>
-      ${this.loginCard()}
-      <div id="hTorch"></div>
-      ${this.retroCard()}
-      <section class="card week week-pro tap" data-act="go" data-v="stats">
-        <div class="week-top">
-          <div><span class="eyebrow">Esta semana</span><div class="week-n"><b class="num">${Fmt.num(wkKm)}</b><span>km</span></div><small>${week.length} ${week.length === 1 ? "treino" : "treinos"} \xB7 ${Fmt.time(wkTime)}</small></div>
-          <div class="goal-ring" style="--p:${gp}"><div><b class="num">${Math.round(gp)}%</b><small>de ${goal} km</small></div></div>
-        </div>
-        <div class="week-bars">${days
-          .map((v, i) => {
-            const d = new Date(ws);
-            d.setDate(d.getDate() + i);
-            const k = Game.dayKey(d),
-              byS = {};
-            week.forEach((a) => {
-              Game.dayKey(a.start) === k && (byS[a.sport] = (byS[a.sport] || 0) + a.distance);
-            });
-            const top = Object.keys(byS).sort((x, y) => byS[y] - byS[x])[0],
-              col = top ? CONFIG.sports[top].color : "";
-            return `<div class="wb ${i === todayI ? "today" : ""}"><i style="height:${Math.max(v ? 10 : 4, (v / maxD) * 100)}%;${col ? `--c:${col}` : ""}" class="${v ? "has" : ""}"></i><small>${WEEKDAYS[i]}</small></div>`;
-          })
-          .join("")}</div>
-      </section>
-
-      <section class="card start-card">
-        <div class="sc-top"><div class="grow"><b>Bora treinar?</b><small>${plan && plan.session ? `Hoje no plano: ${esc(plan.session.type)} \xB7 ${Fmt.num(plan.session.km)} km` : lastAct ? `\xDAltimo: ${esc(CONFIG.sports[lastAct.sport] ? CONFIG.sports[lastAct.sport].name : "")} \xB7 ${Fmt.km(lastAct.distance)} km \xB7 ${this.agoDay(lastAct.start)}` : "Escolha o esporte e comece com um toque"}</small></div>
-          <button class="sc-go" data-act="go" data-v="record" aria-label="Iniciar treino">${I("play")}</button></div>
-        <div class="sc-sports">${quick
-          .map((k) => {
-            const v = CONFIG.sports[k];
-            return `<button style="--c:${v.color}" data-act="quickStart" data-v="${k}"><span>${I(v.icon)}</span><small>${v.name}</small></button>`;
-          })
-          .join("")}</div>
-      </section>
-
-      <div class="h2-tiles">
-        <button class="h2-tile tap" style="--c:#1F6BFF" data-act="sub" data-v="progress:tree"><span class="h2-ti">${I("zap")}</span><small>N\xEDvel</small><b class="num">${lv.l}</b><span class="h2-ts">${Game.title(lv.l)}</span><i class="h2-tb"><i style="width:${lv.pct}%"></i></i></button>
-        <button class="h2-tile tap" style="--c:#FF7A1A" data-act="go" data-v="progress"><span class="h2-ti">${I("flame")}</span><small>Sequ\xEAncia</small><b class="num">${streak}</b><span class="h2-ts">${streak === 1 ? "dia seguido" : "dias seguidos"}</span></button>
-        <button class="h2-tile tap" style="--c:${L0.color}" data-act="sub" data-v="progress:season"><span class="h2-ti">${I("crown")}</span><small>Liga do m\xEAs</small><b>${L0.name}</b><span class="h2-ts num">${Game.monthXp()} XP</span></button>
-        <button class="h2-tile tap" style="--c:#8B5CF6" data-act="go" data-v="mapa"><span class="h2-ti">${I("flag")}</span><small>Territ\xF3rio</small><b class="num">${zones.length ? Zones.areaTxt(Zones.totalArea(zones)) : "0"}</b><span class="h2-ts">${zones.length ? `${zones.length} \xE1rea${zones.length > 1 ? "s" : ""}` : "feche uma volta"}</span></button>
-      </div>
-
-      ${this.homeMonth()}
-      ${this.homeMedals()}
-      ${this.avatarHome()}
-
-      <section class="h2-card h2-miss">
-        <div class="h2-ch"><div><span class="eyebrow">Miss\xF5es de hoje</span><b>${dDone === daily.length ? "Tudo feito! \u{1F389}" : `${daily.length - dDone} para completar`}</b></div><div class="h2-mring" style="--p:${daily.length ? (dDone / daily.length) * 100 : 0}"><span class="num">${dDone}/${daily.length}</span></div></div>
-        <div class="list flat">${daily.map((m) => this.missionRow(m, "d", "day")).join("")}</div>
-        <button class="h2-more" data-act="sub" data-v="progress:missions">Ver todas as miss\xF5es ${I("chevronRight", "xs")}</button>
-      </section>
-
-      ${plan ? `<section class="h2-card tap" data-act="go" data-v="plans"><div class="h2-ch"><div><span class="eyebrow">Plano de treino</span><b>${plan.session ? `${esc(plan.session.type)} \xB7 ${Fmt.num(plan.session.km)} km` : plan.P.finished ? "Plano conclu\xEDdo!" : "Semana completa"}</b><small class="muted">${esc(plan.def.name)}</small></div>${this.iconBox("clipboard", CONFIG.sports[plan.def.sport].color)}</div></section>` : ""}
-
-      ${Cloud.loggedIn() ? `${this.sectionHead("Da comunidade", ["Ver mais", "social"])}<div class="comm-strip" id="hComm"><div class="comm-card sk"></div><div class="comm-card sk"></div></div>` : ""}
-
-      <section class="h2-tip"><span class="h2-tip-ic">${I(tip[0])}</span><div class="grow"><span class="eyebrow">Dica do dia \xB7 ${tip[1]}</span><p>${tip[2]}</p></div></section>
-
-      ${next ? `${this.sectionHead("Pr\xF3ximo desbloqueio", ["Ver \xE1rvore", "progress:tree", "sub"])}<div class="list">${this.unlockRow(next)}</div>` : ""}
-
-      ${this.sectionHead("Seu \xFAltimo treino", recent.length ? ["Ver todos", "history"] : null)}
-      ${recent.length ? this.postCard(recent[0], esc(D.profile.name)) : `<div class="h2-empty">${I("activity")}<b>Seu primeiro treino come\xE7a aqui</b><small>Toque em Iniciar treino e o GPS grava tudo.</small><button class="btn primary" data-act="go" data-v="record">Come\xE7ar agora</button></div>`}
-    </main>`),
-        this.homeWx(),
-        this.homeComm(),
-        Cloud.loggedIn() &&
-          Cloud.torchHolding()
-            .then((L2) => {
-              const el = $("#hTorch");
-              if (!el || App.tab !== "home") return;
-              const t = L2.find((x) => UI.torchLit(x));
-              if (!t) return;
-              const ready = !!t.pending_act;
-              el.innerHTML = `<section class="th8-hold home" data-act="${ready ? "torchChoose" : "torchOpen"}" data-v="${t.id}">${UI.torchFlame("md")}<div class="grow"><span class="th8-k">${t.last_event === "return" ? "A Tocha voltou para voc\xEA" : "A Tocha est\xE1 com voc\xEA"}</span><b>${ready ? "Escolha para quem passar" : "Treine para passar adiante"}</b><small>${ready ? `Faltam <b>${UI.hoursLeft(t.deadline)}</b> para escolher.` : `${t.legs} ${t.legs === 1 ? "pessoa" : "pessoas"} \xB7 ${Fmt.num(t.total_m / 1e3)} km \xB7 faltam <b>${UI.hoursLeft(t.deadline)}</b>`}</small></div><span class="th8-go">${ready ? "Passar" : "Ver"}${I("chevronRight", "xs")}</span></section>`;
-            })
-            .catch(() => {}));
     },
     agoDay(t) {
       const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5);
@@ -1536,8 +1353,8 @@ const SPORT_IC = new Proxy({}, { get: (_, k) => (CONFIG.sports[k] ? CONFIG.sport
         !res && act.xp != null && !act.flagged && sub.push(["XP", `+${act.xp}`]));
       const opts = `${this.photoBlock(act)}${this.visRow(act)}${gearHtml ? `<div class="list">${gearHtml}</div>` : ""}`;
       (this.render(
-        `<header class="top sm12-top"><div class="top-l"><button class="back" data-act="go" data-v="${isNew ? "home" : "history"}">${I("chevronLeft")}</button><b class="ttl">${esc(sp.name)}</b></div>
-      <div class="top-r"><button class="icon-btn" data-act="editAct" data-v="${act.id}" title="Editar treino" aria-label="Editar treino">${I("edit")}</button>${isNew ? "" : `<button class="icon-btn" data-act="del" data-v="${act.id}" title="Excluir" aria-label="Excluir">${I("trash")}</button>`}</div></header>
+        `<header class="ab sub sm12-top"><div class="ab-l"><button class="ab-back back" data-act="go" data-v="${isNew ? "home" : "history"}">${I("chevronLeft")}</button><b class="ab-t">${esc(sp.name)}</b></div>
+      <div class="ab-r"><button class="ab-ic" data-act="editAct" data-v="${act.id}" title="Editar treino" aria-label="Editar treino">${I("edit")}</button>${isNew ? "" : `<button class="ab-ic" data-act="del" data-v="${act.id}" title="Excluir" aria-label="Excluir">${I("trash")}</button>`}</div></header>
     <main class="screen summary sm12">
       ${hasMap ? `<div class="s-map-wrap sm12-map"><div id="sMap" class="s-map"></div><span class="ra3-sp" style="--c:${sp.color}">${I(sp.icon, "xs")}${sp.name}</span><button class="map3d-btn ra3-3d" data-act="view3d" data-v="${act.id}">${I("box3d")}3D</button></div>` : `<div class="ra3-nomap sm12-map">${typeof V11 < "u" ? V11.cover([], sp.color, 7, `<div class="ra3-nm">${I(sp.icon)}<b class="num">${Fmt.km(act.distance)}<small> km</small></b><span>${act.pool ? `${act.pool.laps} voltas \xB7 piscina de ${String(act.pool.length).replace(".", ",")} m` : act.mode === "watch" ? `Do rel\xF3gio${act.src ? " \xB7 " + esc(act.src) : ""}` : "Treino sem trajeto"}</span></div>`) : ""}</div>`}
       <div class="post-h ra3-who sm12-who"><span class="ra3-av">${this.avatar()}<i style="--c:${sp.color}">${I(sp.icon, "xs")}</i></span><div class="grow"><b>${esc(Store.data.profile.name)}</b><small>${Fmt.date(act.start)}${act.mode === "gpx" ? " \xB7 importado" : ""}</small></div>${act.private ? `<span class="badge">${I("lock", "xs")} S\xF3 eu</span>` : ""}<span class="weather" id="sWeather">${W && W.temp != null ? `${I(W.rain >= 0.2 ? "cloudRain" : "cloud", "xs")} ${Math.round(W.temp)}\xB0C` : ""}</span></div>
@@ -2501,92 +2318,6 @@ const SPORT_IC = new Proxy({}, { get: (_, k) => (CONFIG.sports[k] ? CONFIG.sport
             xEnd: "esta semana",
             minRange: 30,
           }));
-    },
-    pfHero(acts, lv, L0, handle, city, medals, zones) {
-      const P = Store.data.profile,
-        km = Game.km(acts),
-        streak = Game.streakDays(),
-        r = 54,
-        C = 2 * Math.PI * r,
-        pct = Math.max(0.02, Math.min(1, lv.pct / 100)),
-        ring = `<svg class="pf2-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" class="bg"/><circle cx="60" cy="60" r="${r}" class="fg" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}"/></svg>`,
-        now = new Date(),
-        m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime(),
-        month = acts.filter((a) => a.start >= m0),
-        best5 = Object.values(Store.data.records || {}).find((x) => /5\s?k|5 km/i.test(x.label || "")),
-        longest = acts.reduce((m, a) => (a.distance > (m ? m.distance : 0) ? a : m), null),
-        hl = [
-          [
-            "flame",
-            "#FF7A1A",
-            streak,
-            streak === 1 ? "dia seguido" : "dias seguidos",
-            "Sequ\xEAncia",
-            "go",
-            "progress",
-          ],
-          [
-            "calendar",
-            "#1F6BFF",
-            Fmt.num(Game.km(month), 1),
-            `km em ${now.toLocaleDateString("pt-BR", { month: "long" })}`,
-            "Este m\xEAs",
-            "profTab",
-            "stats",
-          ],
-          [
-            "flag",
-            "#8B5CF6",
-            zones.length ? Zones.areaTxt(Zones.totalArea()) : "0",
-            zones.length
-              ? `${zones.length} \xE1rea${zones.length > 1 ? "s" : ""} dominada${zones.length > 1 ? "s" : ""}`
-              : "feche um circuito",
-            "Territ\xF3rio",
-            "go",
-            "mapa",
-          ],
-          best5
-            ? ["trophy", "#F5B301", Fmt.time(best5.value), "melhor 5K", "Recorde", "profTab", "achievements"]
-            : longest
-              ? [
-                  "trophy",
-                  "#F5B301",
-                  Fmt.km(longest.distance),
-                  "km no maior treino",
-                  "Recorde",
-                  "profTab",
-                  "achievements",
-                ]
-              : null,
-          [
-            "medal",
-            "#12B886",
-            medals,
-            `de ${CONFIG.medals.length} medalhas`,
-            "Conquistas",
-            "profTab",
-            "achievements",
-          ],
-        ].filter(Boolean);
-      return `<section class="pf2">
-      <div class="pf2-cover"><div class="pf2-top"><button class="pf2-ib" data-act="shareProfile" aria-label="Compartilhar perfil">${I("share")}</button><button class="pf2-ib" data-act="go" data-v="settings" aria-label="Configura\xE7\xF5es">${I("settings")}</button></div></div>
-      <div class="pf2-main">
-        <button class="pf2-ava" data-act="myPhoto" aria-label="Foto de perfil">${ring}${this.avatar("xl")}<span class="pf2-lv num">${lv.l}</span></button><input type="file" id="photoIn" accept="image/*" hidden>
-        <h1>${esc(P.name || "Atleta")}${UI.vb(Cloud.user && Cloud.user.id, Cloud.me && Cloud.me.username)}</h1>
-        <p class="pf2-meta">${[handle, city ? `${I("mapPin", "xs")} ${esc(city)}` : ""].filter(Boolean).join("<i>\xB7</i>")}</p>
-        ${Pref("bio") ? `<p class="pf2-bio">${esc(Pref("bio"))}</p>` : `<button class="pf2-addbio" data-act="editProfile">${I("plus", "xs")} Adicionar bio</button>`}
-        <div class="pf2-chips"><span class="pf2-chip" style="--c:${L0.color}">${I("crown", "xs")} Liga ${L0.name}</span><span class="pf2-chip" style="--c:#1F6BFF">${I("zap", "xs")} ${Game.title(lv.l)}</span>${Pro.on() ? '<span class="pro-badge">PRO</span>' : ""}</div>
-        <div class="pf2-stats">
-          <button data-act="profTab" data-v="activities"><b class="num">${acts.length}</b><small>Treinos</small></button>
-          <button data-act="profTab" data-v="stats"><b class="num">${Fmt.num(km, km < 100 ? 1 : 0)}</b><small>Km totais</small></button>
-          ${Cloud.loggedIn() ? '<button data-act="followList" data-v="followers"><b class="num" id="pfFollowers">\u2013</b><small>Seguidores</small></button><button data-act="followList" data-v="following"><b class="num" id="pfFollowing">\u2013</b><small>Seguindo</small></button>' : `<div><b class="num">${zones.length}</b><small>\xC1reas</small></div><div><b class="num">${medals}</b><small>Medalhas</small></div>`}
-        </div>
-        <div class="pf2-xp"><div><b>N\xEDvel ${lv.l}</b><small class="num">${lv.txt}</small></div>${this.bar(lv.pct, "brand")}</div>
-        <div class="pf2-btns"><button class="btn primary" data-act="editProfile">${I("edit", "xs")} Editar perfil</button><button class="btn ghost" data-act="go" data-v="atleta">${I("user", "xs")} Seu atleta</button></div>
-        ${UI.quickProgress ? UI.quickProgress() : ""}
-      </div>
-    </section>
-    <div class="pf2-hl">${hl.map(([ic, col, big, sub, lab, act, v]) => `<button class="hl-card" style="--c:${col}" data-act="${act}" data-v="${v}"><span class="hl-ic">${I(ic)}</span><small>${lab}</small><b class="num">${big}</b><span class="hl-sub">${sub}</span></button>`).join("")}</div>`;
     },
     pfMonthHead(m, list) {
       const km = Game.km(list),

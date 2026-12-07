@@ -311,33 +311,6 @@ const Mod = {
         r
       );
     };
-    const home = UI.home;
-    UI.home = function () {
-      const r = home.apply(this, arguments);
-      return (
-        Cloud.loggedIn() &&
-          Cloud.isAdmin()
-            .then(async (ok) => {
-              if (!ok || App.tab !== "home") return;
-              let n = 0;
-              try {
-                n = await Cloud.modCount();
-              } catch {
-                return;
-              }
-              const el = $("#hTorch");
-              !n ||
-                !el ||
-                $(".md8-home") ||
-                el.insertAdjacentHTML(
-                  "beforebegin",
-                  `<section class="ad8 md8-home" data-act="modPanel" style="--a:#DC2626"><span class="ad8-ic">${I("flag")}</span><div class="grow"><b>${n} ${n === 1 ? "den\xFAncia aberta" : "den\xFAncias abertas"}</b><small>Toque para revisar no painel de modera\xE7\xE3o.</small></div><span class="ad8-go">Ver${I("chevronRight", "xs")}</span></section>`,
-                );
-            })
-            .catch(() => {}),
-        r
-      );
-    };
     const after = Cloud.afterLogin;
     Cloud.afterLogin = async function () {
       const r = await after.apply(this, arguments);

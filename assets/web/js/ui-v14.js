@@ -569,18 +569,7 @@
       <div class="hj14-w">${dots}</div>
     </section>`;
     }));
-  const home0 = UI.home.bind(UI);
-  ((UI.home = function () {
-    home0();
-    const a = $("main.home .v9-week");
-    if (!(!a || $(".hj14")))
-      try {
-        html(a, "afterend", V14.homeToday());
-      } catch (e) {
-        console.error(e);
-      }
-  }),
-    (App.actions.goal14 = async () => {
+  ((App.actions.goal14 = async () => {
       const g = V14.goalDays();
       (await FX.modal(`<h3>Meta de treinos por semana</h3><p class="muted">Sua sequ\xEAncia passa a contar semanas em que voc\xEA bate essa meta. Dia de descanso n\xE3o quebra nada.</p>
       <div class="tgo14 g7">${[2, 3, 4, 5, 6].map((n) => `<label><input type="radio" name="gd14" value="${n}" ${n === g ? "checked" : ""}><span class="num">${n}\xD7</span></label>`).join("")}</div>

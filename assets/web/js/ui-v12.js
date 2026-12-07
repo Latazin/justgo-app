@@ -289,7 +289,7 @@
         return f(...a);
       };
     };
-    (wrap("home"), wrap("progress"));
+    wrap("progress");
   })(),
   (UI.st12Cmp = function (acts, per, from) {
     try {

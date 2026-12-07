@@ -66,56 +66,5 @@
         <button data-act="sub" data-v="progress:tree">${I("zap")}<span class="grow">Desbloqueios</span><em class="num">${un}/${tot}</em>${I("chevronRight", "xs")}</button>
       </div>
     </section>`;
-    }),
-    (UI.home = function () {
-      this.setSportColor(App.sport);
-      const D = Store.data,
-        now = Date.now(),
-        recent = [...D.activities].sort((a, b) => b.start - a.start),
-        daily = Game.dailyMissions(now),
-        dDone = daily.filter((m) => D.missionsDone[Game.mKey("d", m, now)]).length,
-        plan = Plans.today(),
-        d = new Date(),
-        first = esc((D.profile.name || "").split(" ")[0]);
-      (this.render(`${this.header("", "", { brand: !0 })}
-    <main class="screen home v9h">
-      <section class="v9-hello"><div class="grow"><span>${this.today()}</span><h1>${this.greeting()}${first ? `, ${first}` : ""}</h1></div><div id="hWx" class="wx-chip" hidden></div></section>
-      ${this.v9Week()}
-      ${this.loginCard()}
-      <div id="hTorch"></div>
-      ${this.retroCard()}
-      ${this.v9Progress()}
-
-      ${plan ? `<section class="v9-sec tap" data-act="go" data-v="plans"><header class="v9-h"><h2>Plano de treino</h2></header><div class="v9-plan"><b>${plan.session ? `${esc(plan.session.type)} \xB7 ${Fmt.num(plan.session.km)} km` : plan.P.finished ? "Plano conclu\xEDdo" : "Semana completa"}</b><small>${esc(plan.def.name)}</small></div></section>` : ""}
-
-      <section class="v9-sec v9-last">
-        <header class="v9-h"><h2>Seu \xFAltimo treino</h2>${recent.length ? '<button data-act="go" data-v="history">Ver todos</button>' : ""}</header>
-        ${recent.length ? this.postCard(recent[0], esc(D.profile.name)) : '<div class="v9-empty"><b>Seu primeiro treino come\xE7a aqui</b><p>Toque em Gravar, escolha o esporte e o GPS registra o percurso.</p><button class="btn primary" data-act="go" data-v="record">Gravar treino</button></div>'}
-      </section>
-      <section class="v9-sec">
-        <header class="v9-h"><h2>Miss\xF5es de hoje</h2><span class="num">${dDone}/${daily.length}</span></header>
-        <div class="list flat">${daily.map((m) => this.missionRow(m, "d", "day")).join("")}</div>
-        <button class="v9-more" data-act="sub" data-v="progress:missions">Ver todas as miss\xF5es</button>
-      </section>
-      ${Cloud.loggedIn() ? '<section class="v9-sec"><header class="v9-h"><h2>Da comunidade</h2><button data-act="go" data-v="social">Ver mais</button></header><div class="comm-strip" id="hComm"><div class="comm-card sk"></div><div class="comm-card sk"></div></div></section>' : ""}
-
-      <section class="v9-sec v9-cal">${this.homeMonth()}</section>
-      <section class="v9-sec v9-med">${this.homeMedals()}</section>
-      ${this.avatarHome ? `<section class="v9-sec v9-av">${this.avatarHome()}</section>` : ""}
-    </main>`),
-        this.homeWx(),
-        this.homeComm(),
-        Cloud.loggedIn() &&
-          Cloud.torchHolding &&
-          Cloud.torchHolding()
-            .then((L) => {
-              const el = $("#hTorch");
-              if (!el || App.tab !== "home") return;
-              const t = L.find((x) => UI.torchLit(x));
-              if (!t) return;
-              const ready = !!t.pending_act;
-              el.innerHTML = `<section class="th8-hold home" data-act="${ready ? "torchChoose" : "torchOpen"}" data-v="${t.id}">${UI.torchFlame("md")}<div class="grow"><span class="th8-k">${t.last_event === "return" ? "A Tocha voltou para voc\xEA" : "A Tocha est\xE1 com voc\xEA"}</span><b>${ready ? "Escolha para quem passar" : "Treine para passar adiante"}</b><small>${ready ? `Faltam <b>${UI.hoursLeft(t.deadline)}</b> para escolher.` : `${t.legs} ${t.legs === 1 ? "pessoa" : "pessoas"} \xB7 ${Fmt.num(t.total_m / 1e3)} km \xB7 faltam <b>${UI.hoursLeft(t.deadline)}</b>`}</small></div><span class="th8-go">${ready ? "Passar" : "Ver"}${I("chevronRight", "xs")}</span></section>`;
-            })
-            .catch(() => {}));
     }));
 })();

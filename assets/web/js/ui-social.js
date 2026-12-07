@@ -521,7 +521,7 @@ Object.assign(UI, {
   },
   async remote(id, toComments) {
     this
-      .render(`<header class="top sub"><div class="top-l"><button class="back" data-act="raBack" aria-label="Voltar">${I("chevronLeft")}</button><b class="ttl">Treino</b></div><div class="top-r"></div></header>
+      .render(`<header class="ab sub"><div class="ab-l"><button class="ab-back back" data-act="raBack" aria-label="Voltar">${I("chevronLeft")}</button><b class="ab-t">Treino</b></div><div class="ab-r"></div></header>
       <main class="screen summary" id="raBody"><div class="loading">Carregando\u2026</div></main>`);
     let a = null;
     try {
