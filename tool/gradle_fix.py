@@ -16,6 +16,15 @@ if 'isCoreLibraryDesugaringEnabled' not in s:
 open(p, 'w').write(s)
 print('ID do app:', APP_ID, '· regras do R8 aplicadas')
 
+# Flutter 3.50 + AGP: o lint de release quebra analisando plugins (ex.: firebase_core).
+# O lint não muda o app; desligado só na checagem automática do build de release.
+s = open(p).read()
+if 'checkReleaseBuilds' not in s:
+    s, n = re.subn(r'(\nandroid \{\n)', r'\1    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n', s, count=1)
+    if not n: raise SystemExit('bloco android nao encontrado')
+    open(p, 'w').write(s)
+    print('lint de release desligado')
+
 # avisos instantâneos (Firebase): só liga se o google-services.json estiver no projeto
 import os
 if os.path.exists('android/app/google-services.json'):
@@ -33,3 +42,12 @@ if os.path.exists('android/app/google-services.json'):
     print('Firebase ligado (google-services.json encontrado)')
 else:
     print('Sem google-services.json: avisos pela checagem de 15 min')
+
+# Garante que nenhum módulo (plugins inclusive) rode o lint vital no release.
+rb = 'android/build.gradle.kts'
+if os.path.exists(rb):
+    t = open(rb).read()
+    if 'lintVital' not in t:
+        t += '\nsubprojects {\n    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }\n}\n'
+        open(rb, 'w').write(t)
+        print('lintVital desligado em todos os módulos')
