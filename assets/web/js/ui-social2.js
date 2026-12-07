@@ -40,7 +40,7 @@ Object.assign(UI, {
     const sub = App.sub.social || "discover";
     if (!Cloud.loggedIn())
       return this.render(`${this.header("Social")}<main class="screen soc">
-        <section class="soc-hero"><div class="sh-art">${["#1F6BFF", "#12B886", "#F97316", "#EC4899"].map((c, i) => `<span style="--c:${c};--i:${i}">${I(["run", "bike", "flame", "heart"][i])}</span>`).join("")}</div>
+        <section class="soc-hero">
           <h2>Treine com a sua galera</h2><p>Siga amigos, curta e comente treinos, entre nos rankings da cidade, desafie quem quiser e passe a Tocha adiante.</p>
           <button class="btn primary lg" data-act="go" data-v="account">${Cloud.configured() ? "Entrar ou criar conta" : "Como ativar o social"}</button></section>
       </main>`);
