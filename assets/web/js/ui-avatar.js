@@ -3,7 +3,7 @@ Object.assign(UI, {
     if (!Avatar.on())
       return Store.data.avatarHide
         ? ""
-        : `<section class="card av-invite"><div class="avi-art">${Avatar.svg(Avatar.defaults(), { pose: "cheer", mood: "cheer", w: 92, still: !0, stats: { vel: 1, res: 1, for: 1, con: 1 }, stage: 0 })}</div><div class="grow"><b>Crie seu atleta</b><small>Um personagem que fica mais forte, mais r\xE1pido e evolui com os seus treinos de verdade. \xC9 opcional!</small>
+        : `<section class="card av-invite"><div class="avi-art">${Avatar.svg(Avatar.defaults(), { pose: "cheer", mood: "cheer", w: 92, still: !0, stats: { vel: 1, res: 1, for: 1, con: 1 }, stage: 0 })}</div><div class="grow"><b>Crie seu atleta</b><small>Um personagem que fica mais forte, mais r\xE1pido e evolui com os seus treinos. \xC9 opcional.</small>
         <div class="avi-btns"><button class="btn primary sm" data-act="avCreate">Criar</button><button class="btn ghost sm" data-act="avHide">Agora n\xE3o</button></div></div></section>`;
     const m = Avatar.mood(),
       st = Avatar.stats(),

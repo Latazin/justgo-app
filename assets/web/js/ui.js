@@ -673,20 +673,20 @@ const SPORT_IC = new Proxy({}, { get: (_, k) => (CONFIG.sports[k] ? CONFIG.sport
         {
           img: "img/ob1.jpg",
           k: ["zap", "Treino que vira jogo"],
-          t: "Corra. Pedale. Nade.<br>Evolua de verdade.",
-          p: "Registre cada treino com GPS e veja seu progresso crescer a cada quil\xF4metro.",
+          t: "Grave seus treinos<br>com GPS.",
+          p: "Corrida, pedal, nata\xE7\xE3o e mais. Dist\xE2ncia, ritmo e percurso de cada sa\xEDda ficam salvos no seu perfil.",
         },
         {
           img: "img/ob2.jpg",
           k: ["lock", "Desbloqueie o app"],
-          t: "Cada treino libera<br>algo novo.",
-          p: "Gr\xE1ficos, treinador por voz, corrida contra o Fantasma, territ\xF3rio e muito mais abrem conforme voc\xEA treina.",
+          t: "Quanto mais voc\xEA treina,<br>mais o app libera.",
+          p: "Gr\xE1ficos, voz durante o treino, corrida contra o Fantasma e territ\xF3rio v\xE3o abrindo com os seus quil\xF4metros.",
         },
         {
           img: "img/ob3.jpg",
           k: ["trophy", "Miss\xF5es, ligas e amigos"],
-          t: "Suba de liga e domine<br>a sua cidade.",
-          p: "Miss\xF5es di\xE1rias, temporadas mensais, clubes e desafios. Ganhe XP e dispute com a sua galera.",
+          t: "Dispute a sua cidade<br>com os amigos.",
+          p: "Feche um circuito correndo ou pedalando e a \xE1rea de dentro fica no seu nome. Tem miss\xF5es di\xE1rias, temporadas e clubes.",
         },
       ];
       if (step < 3) {

@@ -23837,3 +23837,15 @@ main.rec .modes .mode.on,
 main.rec .modes .mode.on .ic {
   color: var(--surface) !important;
 }
+
+/* Títulos de tela retos; contador de passos já está na barra de progresso */
+.rv-head h1 {
+  font-style: normal !important;
+  letter-spacing: -0.01em !important;
+}
+.su-kick {
+  display: none !important;
+}
+.onb-kicker {
+  display: none !important;
+}
