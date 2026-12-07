@@ -1,4 +1,14 @@
-const Legal={UPDATED:"6 de novembro de 2026 (v2)",SITE:"https://tejustgo.netlify.app",EMAIL:"",contact(){return this.EMAIL?`pelo e-mail <b>${this.EMAIL}</b> ou pelo pr\xF3prio app`:"pelo pr\xF3prio app (Perfil &gt; Conta) ou pela p\xE1gina do JustGo na Google Play"},privacy(){return`
+const Legal = {
+  UPDATED: "6 de novembro de 2026 (v2)",
+  SITE: "https://tejustgo.netlify.app",
+  EMAIL: "",
+  contact() {
+    return this.EMAIL
+      ? `pelo e-mail <b>${this.EMAIL}</b> ou pelo pr\xF3prio app`
+      : "pelo pr\xF3prio app (Perfil &gt; Conta) ou pela p\xE1gina do JustGo na Google Play";
+  },
+  privacy() {
+    return `
 <p class="lg-date">\xDAltima atualiza\xE7\xE3o: ${this.UPDATED}</p>
 <p>O JustGo \xE9 um aplicativo para registrar corrida, pedal e nata\xE7\xE3o, com miss\xF5es, ranking, amigos e territ\xF3rios. Esta pol\xEDtica explica quais dados usamos, por qu\xEA, e quais s\xE3o os seus direitos (Lei Geral de Prote\xE7\xE3o de Dados, LGPD).</p>
 
@@ -59,7 +69,10 @@ const Legal={UPDATED:"6 de novembro de 2026 (v2)",SITE:"https://tejustgo.netlify
 <p>Podemos atualizar este texto. Mudan\xE7as importantes ser\xE3o avisadas no app. A data no topo mostra a vers\xE3o atual.</p>
 
 <h2>11. Contato</h2>
-<p>D\xFAvidas sobre privacidade: ${this.contact()}.</p>`},terms(){return`
+<p>D\xFAvidas sobre privacidade: ${this.contact()}.</p>`;
+  },
+  terms() {
+    return `
 <p class="lg-date">\xDAltima atualiza\xE7\xE3o: ${this.UPDATED}</p>
 <p>Ao criar uma conta ou usar o JustGo, voc\xEA concorda com estes Termos de Uso e com a <a href="privacidade.html" data-lg="privacy">Pol\xEDtica de Privacidade</a>. Se n\xE3o concordar, n\xE3o use o app.</p>
 
@@ -100,4 +113,24 @@ const Legal={UPDATED:"6 de novembro de 2026 (v2)",SITE:"https://tejustgo.netlify
 <p>Estes termos seguem as leis do Brasil. Fica eleito o foro do domic\xEDlio do consumidor para resolver qualquer disputa.</p>
 
 <h2>11. Contato</h2>
-<p>D\xFAvidas sobre estes termos: ${this.contact()}.</p>`},show(kind){const t=kind==="terms"?"Termos de Uso":"Pol\xEDtica de Privacidade",body=kind==="terms"?this.terms():this.privacy();return setTimeout(()=>document.querySelectorAll(".lg-body a[href]").forEach(a=>{a.onclick=e=>{e.preventDefault(),Legal.show("privacy")}}),0),FX.modal(`<div class="lg-modal"><h3>${t}</h3><div class="lg-body">${body}</div><button class="btn primary" data-m="ok">Entendi</button></div>`)}};
+<p>D\xFAvidas sobre estes termos: ${this.contact()}.</p>`;
+  },
+  show(kind) {
+    const t = kind === "terms" ? "Termos de Uso" : "Pol\xEDtica de Privacidade",
+      body = kind === "terms" ? this.terms() : this.privacy();
+    return (
+      setTimeout(
+        () =>
+          document.querySelectorAll(".lg-body a[href]").forEach((a) => {
+            a.onclick = (e) => {
+              (e.preventDefault(), Legal.show("privacy"));
+            };
+          }),
+        0,
+      ),
+      FX.modal(
+        `<div class="lg-modal"><h3>${t}</h3><div class="lg-body">${body}</div><button class="btn primary" data-m="ok">Entendi</button></div>`,
+      )
+    );
+  },
+};
