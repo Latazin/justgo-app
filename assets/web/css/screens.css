@@ -205,7 +205,7 @@
   width: 100%;
   min-height: 48px;
   border-top: 1px solid var(--c-line);
-  color: var(--c-accent);
+  color: var(--c-link);
   font-weight: 600;
   text-align: center;
 }
@@ -339,7 +339,7 @@
 .xp-addbio {
   margin-top: var(--s-2);
   min-height: 44px;
-  color: var(--c-accent);
+  color: var(--c-link);
   font-weight: 600;
 }
 .xp-stats {
@@ -436,4 +436,158 @@
   margin: 0 0 var(--s-3) !important;
   padding: var(--s-4) !important;
   box-shadow: none !important;
+}
+
+/* ---------- Boas-vindas ---------- */
+.xg {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + var(--s-4)) var(--s-5) calc(env(safe-area-inset-bottom) + var(--s-5));
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+.xg-top .ab-brand {
+  font-size: 20px;
+}
+.xg-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--s-6) 0;
+}
+.xg-card {
+  background: var(--c-accent);
+  border-radius: var(--rad-l);
+  padding: var(--s-4);
+  margin-bottom: var(--s-8);
+}
+.xg-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.xg-art .st path {
+  stroke: #ffffff2e;
+  stroke-width: 10;
+  fill: none;
+}
+.xg-art .zone {
+  fill: #ffffff26;
+}
+.xg-art .route {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+.xg-art .start {
+  fill: var(--c-accent);
+  stroke: #fff;
+  stroke-width: 4;
+}
+.xg-art .tag {
+  fill: #fff;
+}
+.xg-art text {
+  fill: #0e1116;
+  font: 700 15px var(--f-sans);
+  text-anchor: middle;
+}
+.xg-hero h1 {
+  color: var(--c-text);
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.xg-hero p {
+  margin-top: var(--s-3);
+  font-size: var(--t-lg);
+  color: var(--c-text-2);
+  max-width: 36ch;
+}
+.xg-act {
+  display: grid;
+  gap: var(--s-2);
+}
+.xg-act .btn {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  font-size: var(--t-lg);
+}
+.xg-act .btn svg {
+  width: 20px;
+  height: 20px;
+}
+.xg-in {
+  min-height: 48px;
+  color: var(--c-text-2);
+  text-align: center;
+  font-size: var(--t-md);
+}
+.xg-in b {
+  color: var(--c-link);
+}
+.xg-legal {
+  text-align: center;
+  color: var(--c-text-3);
+  font-size: var(--t-xs);
+}
+.xg-legal button {
+  color: var(--c-text-2);
+  text-decoration: underline;
+}
+
+/* ---------- Entrar e criar conta ---------- */
+.gate.ax {
+  background: var(--c-bg) !important;
+  color: var(--c-text) !important;
+}
+.gate.ax .ax-top,
+.gate.ax .ax-head,
+.gate.ax .ax-head h1,
+.gate.ax .ax-head p {
+  color: var(--c-text) !important;
+  background: none !important;
+}
+.gate.ax .ax-head h1 {
+  font-size: var(--t-3xl) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+}
+.gate.ax .ax-head p {
+  color: var(--c-text-2) !important;
+}
+.gate.ax .ax-back {
+  background: var(--c-surface) !important;
+  border: 1px solid var(--c-line) !important;
+  color: var(--c-text) !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: var(--rad-m) !important;
+}
+.gate.ax .ax-top .ab-brand {
+  color: var(--c-text);
+}
+.gate.ax .ax-sheet,
+.gate.ax .ax-card,
+.gate.ax section {
+  box-shadow: none !important;
+}
+.xg-act .btn:not(.primary) {
+  background: var(--c-surface) !important;
+  border: 1px solid var(--c-line-strong) !important;
+  color: var(--c-text) !important;
+}
+
+/* ---------- Progresso ---------- */
+.pg12-strip small .ic {
+  display: none !important;
 }

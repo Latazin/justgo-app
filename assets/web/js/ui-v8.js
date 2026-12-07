@@ -913,23 +913,4 @@ const V8 = {
         .slice(0, n)
         .map((x) => x.u);
     };
-  })(),
-  (UI.quickProgress = function () {
-    try {
-      Game.syncUnlocks && Game.syncUnlocks();
-      const now = Date.now(),
-        day = Game.dailyMissions(now),
-        sc = Game.scope("day", now),
-        done = day.filter((m) => Game.mProgress(m, sc).cur >= m.value).length,
-        U = CONFIG.unlocks.filter((u) => Game.relevant(u)),
-        un = U.filter((u) => Store.data.unlocked[u.id]).length,
-        nx = Game.nextUnlocks(1)[0],
-        L = Game.league(Game.monthXp());
-      return `<div class="qp8">
-      <button data-act="sub" data-v="progress:missions" style="--c:#7C3AED"><span>${I("target")}</span><b>Miss\xF5es</b><small>${day.length ? `${done}/${day.length} hoje` : "do dia e da semana"}</small></button>
-      <button data-act="sub" data-v="progress:tree" style="--c:#1F6BFF"><span>${I("zap")}</span><b>Desbloqueios</b><small class="num">${un}/${U.length}${nx ? " \xB7 pr\xF3xima" : ""}</small></button>
-      <button data-act="sub" data-v="progress:season" style="--c:${L.color}"><span>${I("crown")}</span><b>Liga</b><small>${L.name}</small></button></div>`;
-    } catch {
-      return "";
-    }
-  }));
+  })());

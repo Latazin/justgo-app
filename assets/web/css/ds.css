@@ -39,8 +39,9 @@
   --c-line-strong: #cfd3d9;
   --c-text: #0e1116;
   --c-text-2: #4f5661;
-  --c-text-3: #7d848e;
+  --c-text-3: #6b727c;
   --c-accent: var(--blue-600);
+  --c-link: var(--blue-600);
   --c-accent-press: var(--blue-700);
   --c-accent-soft: var(--blue-50);
   --c-on-accent: #ffffff;
@@ -118,9 +119,11 @@
   --c-text: #f2f4f7;
   --c-text-2: #a9afb8;
   --c-text-3: #7b828c;
-  --c-accent: #4d84ff;
-  --c-accent-press: #6b99ff;
-  --c-accent-soft: #4d84ff24;
+  --c-accent: #2f6bff;
+  --c-accent-press: #2559e0;
+  --c-accent-soft: #2f6bff2e;
+  --c-link: #7aa3ff;
+  --brand-ink: #7aa3ff;
   --c-ok: #34c77b;
   --c-warn: #f0b13a;
   --c-bad: #ff5a4f;
@@ -458,7 +461,7 @@ small {
 }
 .x-sec-h a,
 .x-sec-h button {
-  color: var(--c-accent);
+  color: var(--c-link);
   font-size: var(--t-md);
   font-weight: 600;
   padding: var(--s-2) 0;
@@ -543,8 +546,21 @@ small {
 .btn.primary:active {
   background: var(--c-accent-press) !important;
 }
-.btn.ghost,
-.btn:not(.primary):not(.danger):not(.text) {
+.ax-submit,
+.su-next,
+.wel-main {
+  background: var(--c-accent) !important;
+  color: var(--c-on-accent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ax-submit:active,
+.su-next:active,
+.wel-main:active {
+  background: var(--c-accent-press) !important;
+  transform: none !important;
+}
+.btn.ghost {
   background: var(--c-surface);
   border: 1px solid var(--c-line-strong);
   color: var(--c-text);
@@ -604,11 +620,6 @@ small {
 .field input,
 .field textarea,
 .field select,
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="number"],
-input[type="search"],
 textarea {
   border-radius: var(--rad-m) !important;
   border: 1px solid var(--c-line-strong) !important;
@@ -618,8 +629,7 @@ textarea {
   box-shadow: none !important;
 }
 .field input:focus,
-textarea:focus,
-input:focus {
+textarea:focus {
   border-color: var(--c-accent) !important;
   box-shadow: 0 0 0 3px var(--c-accent-soft) !important;
 }

@@ -28,14 +28,10 @@ O visual do app (pasta `assets/web`) é baixado pelo próprio app direto deste r
 Quem tem o app 2.5.1+ recebe "Nova versão do JustGo · Atualizar" na próxima abertura (até ~10 min).
 
 ## Design System 3.0
-O visual do app segue uma camada única no final de `assets/web/css/style.css` (bloco "JustGo Design System 3.0"). Mudanças visuais novas entram ali, não em blocos versionados no meio do arquivo.
-
-Princípios:
-- uma cor de destaque (azul `#1856F0`), sem degradês decorativos, brilhos ou efeito vidro
-- rótulos em texto normal, sem caixa alta espaçada
-- textos em Barlow, números em Barlow Condensed reta (itálico só no logotipo)
-- cantos discretos (8 / 10 / 12 / 14 px); formato pílula só em chips e avatares
-- cores de esporte apenas onde identificam o esporte (ícone no feed, botão Iniciar)
+- `assets/web/css/ds.css` — tokens (cores claro/escuro, tipografia Archivo, espaçamento, raios), shell (header `.ab`, tab bar `.tb`) e componentes base (`.x-card`, `.x-sec`, `.btn`, chips, campos, sheet). Aliases antigos (`--brand`, `--surface`…) apontam para os tokens novos.
+- `assets/web/css/screens.css` — estilos das telas reescritas (Início, Perfil, Boas-vindas, Login).
+- `assets/web/js/screens/*` — telas canônicas (shell, home, profile, gate). Carregam por último e substituem as versões das camadas `ui-v*`.
+- Mudanças visuais novas entram em `ds.css`/`screens.css`; `style.css` é legado e só encolhe.
 
 ## Código legível
 Os arquivos de `assets/web` estão formatados e legíveis. Para publicar uma versão compactada, rode `tool/minify_web.sh` antes do `make_version_web.py`.
